@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARKX | أفكار محتوى Flex City</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#18243a;--text:#f4f7ff;--muted:#aab6ce;--accent:#8b5cf6;--accent2:#22d3ee;--line:#293650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#25204a 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:42px 18px 28px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:13px;letter-spacing:4px;color:var(--accent2);font-weight:bold}
+h1{font-size:clamp(30px,6vw,54px);margin:8px 0;background:linear-gradient(90deg,#fff,#a78bfa,#67e8f9);-webkit-background-clip:text;color:transparent}
+header p{color:var(--muted);margin:0 auto;max-width:650px}
+main{max-width:1050px;margin:25px auto;padding:0 16px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+input,select,button{font:inherit;border-radius:12px;padding:12px 14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+button{cursor:pointer;background:linear-gradient(110deg,var(--accent),#5b7cfa);border:0;font-weight:bold}
+button:hover{filter:brightness(1.12)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px}
+.filters button{background:var(--panel2);border:1px solid var(--line);font-size:14px}
+.filters button.active{background:#5134a0;border-color:#9b83ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;flex-direction:column;min-height:220px}
+.tag{font-size:12px;color:var(--accent2);font-weight:bold}
+.card h3{margin:7px 0;font-size:19px}
+.card p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.meta{font-size:12px;color:#c4b5fd;margin-top:auto;padding:8px 0}
+.card button{width:100%;margin-top:8px}
+.script{display:none;margin-top:10px;padding:12px;border-radius:12px;background:#0b1220;border:1px solid var(--line);font-size:13px;color:#dbeafe;white-space:pre-line}
+.script.show{display:block}
+.section{margin:28px 0}
+.section h2{font-size:22px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:12px}
+@media(max-width:560px){.toolbar{grid-template-columns:1fr}header{padding-top:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DARKX • FLEX CITY CREATOR HUB</div>
+ <h1>مصنع أفكار المحتوى</h1>
+ <p>أفكار وسيناريوهات قصيرة تساعدك تصنع مقاطع Flex City ممتعة وتنمّي حسابك على TikTok.</p>
+</header>
+<main>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="ابحث عن فكرة أو كلمة...">
+  <select id="length"><option value="all">كل المدد</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select>
+ </div>
+ <div class="filters" id="filters">
+  <button class="active" data-cat="all">الكل</button><button data-cat="كوميديا">😂 كوميديا</button>
+  <button data-cat="تحديات">🏆 تحديات</button><button data-cat="نصائح">💡 نصائح</button>
+  <button data-cat="تطوير">📈 تطوير المستوى</button><button data-cat="قصص">🎬 قصص ومواقف</button>
+ </div>
+ <div class="grid" id="cards"></div>
+ <div class="section">
+  <h2>⚡ خلطة المقطع الناجح</h2>
+  <div class="tips">
+   <div class="tip"><b>أول ثانيتين:</b><br>ابدأ بسؤال أو لقطة غريبة تشد الانتباه.</div>
+   <div class="tip"><b>منتصف المقطع:</b><br>خلّ الحدث يتطور بسرعة، واحذف اللقطات المملة.</div>
+   <div class="tip"><b>النهاية:</b><br>اختم بمفاجأة أو سؤال يشجّع الناس على التعليق.</div>
+   <div class="tip"><b>الصوت:</b><br>استخدم صوت اللعبة بوضوح، وأضف مؤثرات خفيفة عند الحاجة.</div>
+  </div>
+ </div>
+</main>
+<footer>صُنع لصانع محتوى Flex City • DARKX</footer>
+<script>
+const ideas=[
+{cat:"كوميديا",title:"لما تقول أنا محترف",desc:"تبدأ باستعراض مهاراتك، ثم يحصل موقف غير متوقع يقلب المقطع.",len:15,script:"0–2ث: «شوفوا الاحتراف الحقيقي!»\\n2–10ث: استعراض سريع ثم فشل كوميدي.\\n10–15ث: «احذفوا المقطع… محد شاف شيء!»"},
+{cat:"كوميديا",title:"صاحبك وقت تقسيم الغنائم",desc:"تمثيل موقف مضحك بين لاعب كريم ولاعب يريد أخذ كل شيء.",len:30,script:"0–3ث: «لما تقول لصاحبك نقسمها بالنص»\\n3–20ث: حوار سريع ومبالغة كوميدية.\\n20–30ث: لقطة النهاية: «النص حقي كله!»"},
+{cat:"كوميديا",title:"الخطة العبقرية",desc:"تعلن عن خطة عظيمة داخل اللعبة، لكن التنفيذ يكون عكس المتوقع.",len:15,script:"0–2ث: «عندي خطة ما تفشل!»\\n2–11ث: نفّذ الخطة بلقطات سريعة.\\n11–15ث: نهاية مفاجئة مع تعليق مضحك."},
+{cat:"تحديات",title:"تحدي بدون سيارات",desc:"حاول إكمال هدف داخل اللعبة من دون استخدام السيارات.",len:30,script:"0–3ث: «أقدر أفوز بدون سيارة؟»\\n3–24ث: اعرض المحاولات وأصعب لحظة.\\n24–30ث: النتيجة واطلب اقتراح تحدٍ جديد."},
+{cat:"تحديات",title:"اختيار المتابعين",desc:"دع الجمهور يحدد المهمة أو المركبة أو الهدف للمقطع القادم.",len:15,script:"0–3ث: «أنتم تختارون تحديي القادم!»\\n3–10ث: اعرض خيارين واضحين.\\n10–15ث: «اكتبوا اختياركم بالتعليقات»"},
+{cat:"تحديات",title:"مهمة في وقت محدود",desc:"ضع لنفسك هدفاً بسيطاً وحاول تحقيقه قبل انتهاء العد التنازلي.",len:30,script:"0–3ث: «عندي 30 ثانية أنجز المهمة»\\n3–25ث: عدّ تنازلي ولقطات متسارعة.\\n25–30ث: هل نجحت؟ اعرض النتيجة."},
+{cat:"نصائح",title:"3 أشياء تمنيت أعرفها",desc:"شارك ثلاث نصائح مفيدة للمبتدئين من تجربتك داخل اللعبة.",len:30,script:"0–3ث: «جديد في Flex City؟ انتبه لهذه الأشياء»\\n3–24ث: اعرض 3 نصائح، كل واحدة بلقطة.\\n24–30ث: «احفظ المقطع وارسله لصديقك»"},
+{cat:"نصائح",title:"خطأ يقع فيه المبتدئون",desc:"اشرح خطأ شائعاً بطريقة بسيطة مع مثال من اللعب.",len:15,script:"0–2ث: «لا تسوي هذا الخطأ!»\\n2–11ث: اعرض الخطأ ثم الطريقة الأفضل.\\n11–15ث: «كنت تسويه أنت كمان؟»"},
+{cat:"تطوير",title:"رحلة رفع المستوى",desc:"اعرض تقدمك من مستوى إلى مستوى مع مقارنة قبل وبعد.",len:30,script:"0–3ث: «من هنا بدأت رحلتي»\\n3–22ث: لقطات من مراحل التقدم مع أرقام واضحة.\\n22–30ث: المستوى الحالي والهدف القادم."},
+{cat:"تطوير",title:"هدفي أوصل للمستوى القادم",desc:"حوّل هدفك إلى سلسلة حلقات يتابع الجمهور تقدمها.",len:15,script:"0–3ث: «بدأت تحدي الوصول للمستوى القادم»\\n3–11ث: اعرض تقدمك الحالي.\\n11–15ث: «تابعوني للحلقة الجاية»"},
+{cat:"قصص",title:"أغرب موقف صار لي",desc:"احكِ موقفاً حقيقياً حصل أثناء اللعب، مع إعادة تمثيل مختصرة.",len:30,script:"0–3ث: «ما توقعت اللي صار بعدها!»\\n3–22ث: احكِ الموقف مع لقطات توضيحية.\\n22–30ث: اعرض المفاجأة واسأل عن مواقف الجمهور."},
+{cat:"قصص",title:"دخلت اللعبة لهدف واحد",desc:"قصة قصيرة تبدأ بهدف واضح وتنتهي بنتيجة غير متوقعة.",len:15,script:"0–3ث: «دخلت بس عشان أسوي شيء واحد…»\\n3–11ث: اعرض الأحداث بسرعة.\\n11–15ث: نهاية غير متوقعة."}
+];
+let active="all";
+const cards=document.getElementById("cards");
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const l=document.getElementById("length").value;
+ const filtered=ideas.filter(x=>(active==="all"||x.cat===active)&&(l==="all"||String(x.len)===l)&&(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(q));
+ cards.innerHTML=filtered.map((x,i)=>`<article class="card"><div class="tag">${x.cat}</div><h3>${x.title}</h3><p>${x.desc}</p><div class="meta">⏱ ${x.len} ثانية</div><button onclick="toggleScript(this)">عرض السيناريو</button><div class="script">${x.script.replaceAll("\\n","<br>")}</div></article>`).join("")||"<p>ما لقينا أفكاراً مطابقة. جرّب كلمة ثانية.</p>";
+}
+function toggleScript(btn){const s=btn.nextElementSibling;s.classList.toggle("show");btn.textContent=s.classList.contains("show")?"إخفاء السيناريو":"عرض السيناريو"}
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.cat;render()}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("length").addEventListener("change",render);
+render();
+</script>
+</body></html>
